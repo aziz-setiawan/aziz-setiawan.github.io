@@ -215,8 +215,8 @@ body.dark .quick,body.dark .tx-card-actions button{color:var(--text)}
 <script>
 "use strict";
 const STORAGE_KEY="salaryTracker";
-let db=loadDB(), editIds={gaji:null,lembur:null,keluar:null}, cashChart=null, categoryChart=null;
 const DEFAULT_SETTINGS={nama:"",tarif:44000,payday:26,gajiPokok:0,closeStart:16,closeEnd:15,kategori:["Makan","Transport","BBM","Belanja","Tagihan","Kesehatan","Hiburan","Lainnya"],jamOptions:[{jam:1,faktor:1.5},{jam:1.5,faktor:2.5},{jam:3,faktor:4.5},{jam:3.5,faktor:5.5},{jam:4.5,faktor:7.5}]};
+let db=loadDB(), editIds={gaji:null,lembur:null,keluar:null}, cashChart=null, categoryChart=null;
 function normSettings(s){const d=DEFAULT_SETTINGS,o=(s&&typeof s==="object")?s:{};return {nama:String(o.nama||""),tarif:Number(o.tarif)>0?Number(o.tarif):d.tarif,payday:Math.min(31,Math.max(1,Number(o.payday)||d.payday)),gajiPokok:Number(o.gajiPokok)||0,closeStart:Math.min(31,Math.max(1,Number(o.closeStart)||d.closeStart)),closeEnd:Math.min(31,Math.max(1,Number(o.closeEnd)||d.closeEnd)),kategori:Array.isArray(o.kategori)&&o.kategori.length?o.kategori.map(String):[...d.kategori],jamOptions:Array.isArray(o.jamOptions)&&o.jamOptions.length?o.jamOptions.filter(x=>Number(x.jam)>0&&Number(x.faktor)>0).map(x=>({jam:Number(x.jam),faktor:Number(x.faktor)})):[...d.jamOptions]};}
 function S(){return db.settings;}
 function loadDB(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");return {gaji:Array.isArray(d.gaji)?d.gaji:[],lembur:Array.isArray(d.lembur)?d.lembur:[],pengeluaran:Array.isArray(d.pengeluaran)?d.pengeluaran:[],target:Number(d.target)||0,settings:normSettings(d.settings)};}catch(e){return {gaji:[],lembur:[],pengeluaran:[],target:0,settings:normSettings(null)};}}
