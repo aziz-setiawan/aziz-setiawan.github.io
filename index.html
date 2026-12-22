@@ -258,7 +258,7 @@ function fmtJam(n){return String(n).replace(".",",");}
 function applySettings(){const s=S();
  const jamSel=document.getElementById("lemburJam");if(jamSel){const cur=jamSel.value;jamSel.innerHTML=s.jamOptions.map(o=>`<option value="${o.jam}">${fmtJam(o.jam)} jam → ${fmtJam(o.faktor)} jam bayar</option>`).join("");if([...jamSel.options].some(o=>o.value===cur))jamSel.value=cur;}
  const kat=document.getElementById("keluarKategori");if(kat){const cur=kat.value;kat.innerHTML=s.kategori.map(k=>`<option>${safe(k)}</option>`).join("");if(s.kategori.includes(cur))kat.value=cur;}
- if(!editIds.lembur)setVal("tarifLembur",s.tarif);
+ setVal("tarifLembur",s.tarif);
  if(s.gajiPokok>0&&!editIds.gaji&&!val("gajiNominal"))setVal("gajiNominal",s.gajiPokok);
  const brand=document.querySelector(".brand p");if(brand&&s.nama)brand.textContent="Halo, "+s.nama+" · "+new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  fillSettingsForm();updateLemburPreview();}
