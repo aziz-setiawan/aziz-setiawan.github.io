@@ -40,6 +40,32 @@ body.dark{--bg:#0b1020;--surface:#141c2f;--text:#f0f4ff;--muted:#9ca8c0;--line:#
 body.dark .metric,body.dark .panel{border-color:#1b2740}body.dark .metric-icon,body.dark .nav-btn.active{background:#222e52}body.dark .quick,body.dark .field input,body.dark .field select,body.dark .list-tools input,body.dark .list-tools select,body.dark .report-mini,body.dark .tx-icon,body.dark .tx-card-actions button,body.dark .btn.secondary{background:#10182a;border-color:var(--line);color:var(--text)}body.dark .btn.danger{background:#391d2a}
 @media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}.app{padding:13px}.hero{border-radius:23px;padding:22px}.panel{padding:17px}}
 @media(max-width:430px){.brand p{font-size:11px}.logo{width:42px;height:42px}.hero-bottom{gap:15px}.hero-stat strong{font-size:13px}.metric{padding:14px;border-radius:18px}.metric-icon{width:31px;height:31px}.form-grid{grid-template-columns:1fr}.span-2{grid-column:auto}.report-summary{grid-template-columns:1fr}.bottom-nav{gap:0;padding-left:4px;padding-right:4px}.nav-btn{font-size:9px}.nav-btn .nav-ico{font-size:18px}.list-tools{flex-direction:column}}
+/* ===== Redesain modern V7: gelap teal + emas, semua menu lengkap ===== */
+:root{--blue:#2c9e6b;--cyan:#f6d365;--green:#2c9e6b}
+body{background:linear-gradient(170deg,#0f2027,#203a43 45%,#16262e);background-attachment:fixed;color:#f2f7f5}
+body:not(.dark){--bg:#eef4f2;--surface:#ffffff;--text:#17303a;--muted:#5f7680;--line:#dde8e4;--shadow:0 14px 34px rgba(15,32,39,.12);background:linear-gradient(170deg,#e8f2ef,#f4f8f6)}
+body.dark{--bg:#12262f;--surface:#1b3540;--text:#f2f7f5;--muted:#a7bfc6;--line:#2a4a56;--shadow:0 16px 38px rgba(0,0,0,.35)}
+.hero{background:linear-gradient(135deg,#0f2027,#203a43 55%,#2c5364);border:1px solid rgba(246,211,101,.35);box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.hero h2{background:linear-gradient(90deg,#fff,#f6d365);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{background:linear-gradient(135deg,#f6d365,#fda085);color:#203a43}
+.brand h1{color:inherit}.brand p{color:var(--muted)}
+body:not(.dark) .brand h1{color:#17303a}
+.metric,.panel{border:1px solid var(--line);border-radius:20px}
+.metric-icon{background:linear-gradient(135deg,#e3f2ea,#fdf3d7)}
+body.dark .metric-icon{background:#24434f}
+.btn{background:linear-gradient(135deg,#f6d365,#fda085);color:#203a43;box-shadow:0 8px 20px rgba(253,160,133,.35)}
+.btn.secondary{background:var(--bg);color:var(--text)}
+.progress>div{background:linear-gradient(90deg,#2c9e6b,#f6d365)}
+.bottom-nav{background:color-mix(in srgb,var(--surface) 92%,transparent)}
+.nav-btn.active{background:linear-gradient(135deg,#f6d365,#fda085);color:#203a43}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.menu-item{display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 4px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:11px;font-weight:750;box-shadow:var(--shadow);transition:transform .15s}
+.menu-item:active{transform:scale(.96)}
+.menu-item .mi{width:44px;height:44px;display:grid;place-items:center;font-size:21px;border-radius:15px;background:linear-gradient(135deg,#e3f2ea,#fdf3d7)}
+body.dark .menu-item .mi{background:#24434f}
+.page.active{animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:430px){.menu-grid{grid-template-columns:repeat(4,1fr);gap:8px}.menu-item{font-size:10px;padding:12px 2px}.menu-item .mi{width:38px;height:38px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -62,6 +88,16 @@ body.dark .metric,body.dark .panel{border-color:#1b2740}body.dark .metric-icon,b
 </section>
 
 <section id="home" class="page active">
+ <div class="menu-grid">
+  <button class="menu-item" onclick="showPage('gaji')"><span class="mi">💰</span>Catat Gaji</button>
+  <button class="menu-item" onclick="showPage('lembur')"><span class="mi">⏱️</span>Catat Lembur</button>
+  <button class="menu-item" onclick="showPage('payperiod')"><span class="mi">🗓️</span>GP+Lembur</button>
+  <button class="menu-item" onclick="showPage('keluar')"><span class="mi">💸</span>Pengeluaran</button>
+  <button class="menu-item" onclick="showPage('riwayat')"><span class="mi">🧾</span>Riwayat</button>
+  <button class="menu-item" onclick="showPage('laporan')"><span class="mi">📊</span>Laporan</button>
+  <button class="menu-item" onclick="setTarget()"><span class="mi">🎯</span>Target</button>
+  <button class="menu-item" onclick="showPage('settings')"><span class="mi">⚙️</span>Pengaturan</button>
+ </div>
  <div class="payday-card"><div class="payday-icon">📅</div><div class="payday-copy"><h3>Gajian berikutnya</h3><p>Tanggal 26, dimajukan ke Jumat jika jatuh pada Sabtu/Minggu</p><div id="paydayDate" class="payday-date">26/10/2026</div><div id="paydayCountdown" class="payday-count">8 hari lagi</div></div><div style="font-size:27px">💰</div></div>
  <div class="content-grid">
   <div class="panel"><div class="section-head" style="margin:0"><div><h3>Arus keuangan</h3><p class="subtext">Ringkasan gaji, lembur, dan pengeluaran</p></div><span class="hero-pill" style="color:var(--blue);border-color:var(--line);background:var(--bg)">Ringkasan</span></div><div class="chart-wrap"><canvas id="cashChart"></canvas></div></div>
@@ -116,7 +152,7 @@ body.dark .metric,body.dark .panel{border-color:#1b2740}body.dark .metric-icon,b
   <div class="settings-row"><div><strong>💾 Backup data</strong><p>Unduh data sebagai file JSON.</p></div><button class="btn secondary" onclick="backupData()">Unduh backup</button></div>
   <div class="settings-row"><div><strong>📥 Pulihkan backup</strong><p>Impor file backup Salary Tracker Pro.</p></div><label class="btn secondary" for="restoreFile">Pilih file</label><input id="restoreFile" type="file" accept="application/json,.json" style="display:none" onchange="restoreData(event)"></div>
   <div class="settings-row"><div><strong>🧹 Reset Semua Data</strong><p>Hapus semua data gaji, lembur, pengeluaran, dan target tabungan pada browser ini. Unduh backup terlebih dahulu.</p></div><button class="btn danger" onclick="resetData()">Reset Semua Data</button></div>
-  <div class="settings-row"><div><strong>ℹ️ Tentang aplikasi</strong><p>Salary Tracker Pro · Digital Finance</p></div><span style="font-size:12px;color:var(--muted)">V6.0</span></div>
+  <div class="settings-row"><div><strong>ℹ️ Tentang aplikasi</strong><p>Salary Tracker Pro · Digital Finance</p></div><span style="font-size:12px;color:var(--muted)">V7.0</span></div>
   <p class="subtext" style="margin-top:15px">Penyimpanan saat ini menggunakan browser perangkat (localStorage). Data tidak otomatis tersinkron ke perangkat lain. Backup secara berkala.</p>
  </div>
 </section>
@@ -183,7 +219,7 @@ function buatLaporan(){const a=val("tanggalAwal"),b=val("tanggalAkhir");if(!a||!
 function renderCategoryChart(start,end,provided){const el=document.getElementById("categoryChart");if(!el||typeof Chart==="undefined")return;if(categoryChart)categoryChart.destroy();const rows=db.pengeluaran.filter(x=>(!start||x.tanggal>=start)&&(!end||x.tanggal<=end)),cats=provided||rows.reduce((o,x)=>(o[x.kategori]=(o[x.kategori]||0)+Number(x.nominal),o),{});const dark=document.body.classList.contains("dark");categoryChart=new Chart(el,{type:"doughnut",data:{labels:Object.keys(cats),datasets:[{data:Object.values(cats),backgroundColor:["#4e6cf6","#20c6d7","#17b890","#ef6680","#f6b94a","#9b72ed","#ff8d5c"],borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:"66%",plugins:{legend:{position:"bottom",labels:{color:dark?"#d8e0f0":"#667085",usePointStyle:true,boxWidth:8,padding:15}},tooltip:{callbacks:{label:c=>`${c.label}: ${money(c.raw)}`}}}}});}
 function exportCSV(){const rows=[["Jenis","Tanggal","Kategori","Keterangan","Nominal"],...db.gaji.map(x=>["Gaji",x.tanggal,"",x.ket||"",x.nominal]),...db.lembur.map(x=>["Lembur",x.tanggal,"",x.ket||"",x.nominal]),...db.pengeluaran.map(x=>["Pengeluaran",x.tanggal,x.kategori||"",x.ket||"",x.nominal])];const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");downloadBlob(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"}),"laporan-salary-tracker.csv");showToast("CSV berhasil diekspor.");}
 document.getElementById("lemburJam").addEventListener("change",updateLemburPreview);document.getElementById("tarifLembur").addEventListener("input",updateLemburPreview);
-if(localStorage.getItem("salaryDark")==="on")document.body.classList.add("dark");
+if(localStorage.getItem("salaryDark")!=="off")document.body.classList.add("dark");
 ["gajiTanggal","lemburTanggal","keluarTanggal"].forEach(id=>setVal(id,dateToday()));
 setVal("tanggalAwal",dateToday().slice(0,8)+"01");setVal("tanggalAkhir",dateToday());updateLemburPreview();refresh();setInterval(()=>{refresh();},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
 </script>
