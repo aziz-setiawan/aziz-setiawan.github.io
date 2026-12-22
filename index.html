@@ -43,7 +43,9 @@ body.dark .metric,body.dark .panel{border-color:#1b2740}body.dark .metric-icon,b
 /* ===== Redesain modern V7: gelap teal + emas, semua menu lengkap ===== */
 :root{--blue:#2c9e6b;--cyan:#f6d365;--green:#2c9e6b}
 body{background:linear-gradient(170deg,#0f2027,#203a43 45%,#16262e);background-attachment:fixed;color:#f2f7f5}
-body:not(.dark){--bg:#eef4f2;--surface:#ffffff;--text:#17303a;--muted:#5f7680;--line:#dde8e4;--shadow:0 14px 34px rgba(15,32,39,.12);background:linear-gradient(170deg,#e8f2ef,#f4f8f6)}
+body:not(.dark){--bg:#eef4f2;--surface:#ffffff;--text:#17303a;--muted:#5f7680;--line:#dde8e4;--shadow:0 14px 34px rgba(15,32,39,.12);background:linear-gradient(170deg,#e8f2ef,#f4f8f6);color:#17303a}
+.metric,.panel,.menu-item,.tx-card,.settings-row{color:var(--text)}
+.metric strong,.panel h3,.tx-card h4{color:var(--text)}
 body.dark{--bg:#12262f;--surface:#1b3540;--text:#f2f7f5;--muted:#a7bfc6;--line:#2a4a56;--shadow:0 16px 38px rgba(0,0,0,.35)}
 .hero{background:linear-gradient(135deg,#0f2027,#203a43 55%,#2c5364);border:1px solid rgba(246,211,101,.35);box-shadow:0 20px 44px rgba(0,0,0,.35)}
 .hero h2{background:linear-gradient(90deg,#fff,#f6d365);-webkit-background-clip:text;background-clip:text;color:transparent}
