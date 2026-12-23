@@ -89,6 +89,8 @@ body.dark .metric,body.dark .panel,body.dark .menu-item{background:linear-gradie
 body.dark .nav-btn.active{background:linear-gradient(135deg,#f6d365,#fda085);color:#203a43}
 body.dark .nav-btn{color:#a7bfc6}
 body.dark .quick,body.dark .tx-card-actions button{color:var(--text)}
+.home-fab{position:fixed;z-index:30;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;padding:13px 18px;border-radius:99px;background:linear-gradient(135deg,#f6d365,#fda085);color:#203a43;font-weight:800;font-size:14px;box-shadow:0 14px 30px rgba(15,32,39,.35)}
+body{padding-bottom:90px}
 </style>
 </head>
 <body>
@@ -201,15 +203,7 @@ body.dark .quick,body.dark .tx-card-actions button{color:var(--text)}
 <footer class="app-footer">Dikembangkan oleh <strong>Aziz Setiawan</strong><div class="footer-sub">Cah Pekalongan</div></footer>
 </div>
 
-<nav class="bottom-nav">
- <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="nav-ico">⌂</span>Beranda</button>
- <button class="nav-btn" data-page="gaji" onclick="showPage('gaji')"><span class="nav-ico">＋</span>Gaji</button>
- <button class="nav-btn" data-page="lembur" onclick="showPage('lembur')"><span class="nav-ico">◷</span>Lembur</button>
- <button class="nav-btn" data-page="payperiod" onclick="showPage('payperiod')"><span class="nav-ico">🗓</span>GP+OT</button>
- <button class="nav-btn" data-page="keluar" onclick="showPage('keluar')"><span class="nav-ico">↘</span>Keluar</button>
- <button class="nav-btn" data-page="riwayat" onclick="showPage('riwayat')"><span class="nav-ico">▤</span>Riwayat</button>
- <button class="nav-btn" data-page="laporan" onclick="showPage('laporan')"><span class="nav-ico">▥</span>Laporan</button>
-</nav>
+<button class="home-fab" onclick="showPage('home')" title="Kembali ke Beranda">⌂<span>Beranda</span></button>
 <div class="toast" id="toast"></div>
 
 <script>
